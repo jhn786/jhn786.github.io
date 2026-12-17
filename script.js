@@ -1,50 +1,61 @@
-// 1. 다크 / 라이트 모드 전환
 const themeToggle = document.getElementById("themeToggle");
 const body = document.body;
 
 themeToggle.addEventListener("click", () => {
-  body.classList.toggle("light-mode");
-  const isLight = body.classList.contains("light-mode");
-  themeToggle.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+  const isLight = body.classList.toggle("light-mode");
+  themeToggle.textContent = isLight ? "🌙 다크 모드" : "☀️ 라이트 모드";
+  themeToggle.setAttribute("aria-pressed", String(isLight));
 });
 
-// 2. 스크롤 등장 애니메이션 & 스킬 바 채우기
 const reveals = document.querySelectorAll(".reveal");
 const skillFills = document.querySelectorAll(".fill");
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
+const revealSection = (section) => {
+  section.classList.add("visible");
 
-        // skills 섹션이 보이면 게이지 바 채우기
-        if (entry.target.id === "skills") {
-          skillFills.forEach((bar) => {
-            bar.style.width = bar.dataset.width;
-          });
-        }
+  if (section.id === "skills") {
+    skillFills.forEach((bar) => {
+      if (bar.dataset.width) {
+        bar.style.width = bar.dataset.width;
       }
     });
-  },
-  { threshold: 0.15 }
-);
+  }
+};
 
-reveals.forEach((section) => observer.observe(section));
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealSection(entry.target);
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-// 3. 이메일 클립보드 복사
+  reveals.forEach((section) => observer.observe(section));
+} else {
+  reveals.forEach(revealSection);
+}
+
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 const copyMsg = document.getElementById("copyMsg");
+let copyMessageTimer;
 
 copyEmailBtn.addEventListener("click", async () => {
   const email = copyEmailBtn.dataset.email;
+
   try {
     await navigator.clipboard.writeText(email);
     copyMsg.textContent = `이메일(${email})이 복사되었습니다!`;
   } catch {
-    copyMsg.textContent = `이메일: ${email}`;
+    copyMsg.textContent = `복사할 수 없습니다. 이메일 주소: ${email}`;
   }
-  setTimeout(() => {
+
+  window.clearTimeout(copyMessageTimer);
+  copyMessageTimer = window.setTimeout(() => {
     copyMsg.textContent = "";
   }, 3000);
 });
