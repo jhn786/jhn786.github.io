@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>정지훈 | Personal Homepage</title>
+  <title>정지훈 | 개인 홈페이지</title>
   <link rel="stylesheet" href="style.css" />
   <!-- 깔끔한 한글 폰트(Pretendard) 적용 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -26,7 +26,7 @@
   <main id="top">
     <!-- Hero 섹션 -->
     <section class="hero container">
-      <p class="badge">컴퓨터공학부 학생</p>
+      <p class="badge">Computer Engineering Student</p>
       <h1>안녕하세요,<br /><span class="accent">직접 만드는 것</span>을 좋아하는<br />정지훈입니다.</h1>
       <p class="hero-desc">
         머릿속 아이디어를 코드와 구조물로 직접 구현해 내는 과정에서 즐거움을 느낍니다.
@@ -45,9 +45,9 @@
         <div class="card">
           <h3>기본 정보</h3>
           <ul class="info-list">
-            <li><strong>전공:</strong> 컴퓨터공학과</li>
-            <li><strong>관심 분야:</strong> 게임 프로그래밍, 웹 개발</li>
-            <li><strong>취미:</strong> 마인크래프트 건축·맵 설계, 코인노래방</li>
+            <li><strong>전공:</strong> 컴퓨터공학부</li>
+            <li><strong>관심 분야:</strong> 게임 프로그래밍, 웹 개발, 게임 개발</li>
+            <li><strong>취미:</strong> 마인크래프트 건축·맵 설계, 노래부르기, 게임</li>
             <li><strong>배포 URL:</strong> <a href="https://github.com/jhn786/jhn786.github.io" target="_blank" class="text-link">https://jhn786.github.io</a></li>
           </ul>
         </div>
@@ -106,32 +106,57 @@
       <h2 class="section-title">Projects & Activities</h2>
       <div class="projects-grid">
         <article class="card project-card">
-          <span class="tag">Web / HTML·CSS</span>
+          <div class="project-preview preview-web" aria-hidden="true">
+            <span>포트폴리오</span>
+          </div>
+          <span class="tag">웹 개발 / HTML·CSS</span>
           <h3>개인 포트폴리오 웹페이지</h3>
           <p>
             브랜드 페이지의 깔끔한 레이아웃에서 영감을 받아 HTML과 CSS로 직접 구현한 첫 번째 웹페이지입니다.
           </p>
+          <div class="project-meta">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <a href="https://github.com/jhn786/jhn786.github.io" target="_blank" class="project-link">GitHub에서 보기 →</a>
         </article>
         <article class="card project-card">
-          <span class="tag">Data / Python</span>
-          <h3>지역별 인구·소득 데이터 분석</h3>
+          <div class="project-preview preview-community" aria-hidden="true">
+            <span>디스코드 서버</span>
+          </div>
+          <span class="tag">커뮤니티 / 운영</span>
+          <h3>디스코드 서버 운영 경험</h3>
           <p>
-            데이터분석기초 과목에서 지역별 인구와 1인당 개인소득 데이터를 Python으로 시각화하고 분석 보고서를 작성했습니다.
+            디스코드 서버를 직접 개설하고 운영하며 채널 구성, 규칙 안내, 멤버 소통을 관리해 보았습니다. 서버의 목적에 맞는 운영 환경을 설계하고 참여자들이 편하게 활동할 수 있도록 커뮤니티를 운영했습니다. 직접 봇을 만들어 서버에서 사용하면서 기능과 명령어를 운영에 활용했습니다.
           </p>
+          <div class="project-meta">
+            <span>디스코드</span><span>커뮤니티</span><span>서버 운영</span><span>봇 개발</span>
+          </div>
         </article>
         <article class="card project-card">
-          <span class="tag">Design / Community</span>
-          <h3>디스코드 커뮤니티 운영 & 기획</h3>
+          <div class="project-preview preview-volleyball" aria-hidden="true">
+            <span>배구부</span>
+          </div>
+          <span class="tag">팀 활동 / 스포츠</span>
+          <h3>고등학교 배구부 활동</h3>
           <p>
-            스트리머 네트워킹 서버 '루나리스'를 직접 개설하여 규칙 제정, 디자인 시스템(#5648ef), 5대5 내전 이벤트를 운영했습니다.
+            고등학교 1학년 2학기부터 졸업까지 배구부에서 활동했으며, 9인제 라이트백 포지션을 맡았습니다. 시대회에서도 라이트백 포지션으로 참가해 8강까지 진출했으며, 협동과 전략을 바탕으로 팀워크를 쌓았습니다.
           </p>
+          <div class="project-meta">
+            <span>고1 2학기~졸업</span><span>9인제 라이트백</span><span>시대회 8강</span>
+          </div>
         </article>
         <article class="card project-card">
-          <span class="tag">Creative / Level Design</span>
-          <h3>마인크래프트 대규모 맵 & 던전 설계</h3>
+          <div class="project-preview preview-minecraft" aria-hidden="true">
+            <span>세계 건축</span>
+          </div>
+          <span class="tag">창작 / 세계 건축</span>
+          <h3>마인크래프트 대규모 맵 설계</h3>
           <p>
-            대규모 스폰, 테마 마을, 커스텀 보스 던전 등 플레이어 동선과 공간감을 고려한 건축물을 설계했습니다.
+            대규모 스폰과 테마 마을을 설계하며 플레이어 동선과 공간감을 고려한 건축물을 제작했습니다.
           </p>
+          <div class="project-meta">
+            <span>맵 설계</span><span>세계 건축</span>
+          </div>
         </article>
       </div>
     </section>
